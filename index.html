@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D Love</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  perspective:1200px;
+}
+
+.scene{
+  transform-style: preserve-3d;
+  animation: spin 15s linear infinite;
+}
+
+.layer{
+  position:absolute;
+  color:#ff69b4;
+  font-family: monospace;
+  font-size:10px;
+  white-space: pre;
+  text-shadow:
+    0 0 5px #ff69b4,
+    0 0 15px #ff1493,
+    0 0 30px #ff0066;
+}
+
+@keyframes spin{
+  from{ transform: rotateY(0deg) rotateX(20deg);}
+  to{ transform: rotateY(360deg) rotateX(20deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene"></div>
+
+<script>
+let message = "love you pitchaporn ";
+let scene = document.getElementById("scene");
+
+for(let z=-50; z<=50; z+=10){
+  let text = "";
+  for(let y=1.5; y>-1.5; y-=0.1){
+    for(let x=-1.5; x<1.5; x+=0.05){
+      let formula = Math.pow(x*x+y*y-1,3) - x*x*y*y*y;
+      text += formula <= 0 ? message : " ";
+    }
+    text += "\n";
+  }
+
+  let layer = document.createElement("div");
+  layer.className = "layer";
+  layer.style.transform = `translateZ(${z}px)`;
+  layer.innerText = text;
+  scene.appendChild(layer);
+}
+</script>
+
+</body>
+</html>
